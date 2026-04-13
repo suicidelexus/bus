@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BizPlan — Финансовая модель</title>
+  <title>RetailPlan — Магазин одежды</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
   <div class="overlay" id="overlay" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
-        <h2 class="modal-title" id="modalTitle">Справка по показателям</h2>
+        <h2 class="modal-title" id="modalTitle">Справка</h2>
         <button class="modal-close" id="modalClose" aria-label="Закрыть">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -20,34 +20,18 @@
         </button>
       </div>
       <div class="modal-body">
-        <div class="help-item">
-          <div class="help-term">Выручка (Revenue)</div>
-          <div class="help-def">Общий доход от продаж = цена × количество. Это деньги, которые поступают в бизнес до вычета всех расходов.</div>
-        </div>
-        <div class="help-item">
-          <div class="help-term">Переменные затраты</div>
-          <div class="help-def">Расходы, которые растут вместе с объёмом продаж. Например: себестоимость товара, упаковка, комиссии доставки.</div>
-        </div>
-        <div class="help-item">
-          <div class="help-term">Постоянные затраты</div>
-          <div class="help-def">Расходы, не зависящие от продаж. Вы платите их даже при нулевых продажах: аренда, зарплата, подписки на сервисы.</div>
-        </div>
-        <div class="help-item">
-          <div class="help-term">Прибыль (Profit)</div>
-          <div class="help-def">Выручка минус все затраты. Положительная — бизнес зарабатывает. Отрицательная — работаете в убыток.</div>
-        </div>
-        <div class="help-item">
-          <div class="help-term">Кумулятивная прибыль</div>
-          <div class="help-def">Накопленная сумма всех прибылей с учётом начальных инвестиций. Показывает, насколько бизнес «отбил» стартовые вложения.</div>
-        </div>
-        <div class="help-item">
-          <div class="help-term">Точка безубыточности</div>
-          <div class="help-def">Месяц, когда кумулятивная прибыль впервые достигает нуля — бизнес полностью возвращает все вложенные средства и начинает работать «в плюс».</div>
-        </div>
-        <div class="help-item">
-          <div class="help-term">ROI (Return on Investment)</div>
-          <div class="help-def">Показатель окупаемости: суммарная операционная прибыль ÷ инвестиции × 100%. ROI 150% = на каждые 100 ₽ инвестиций получено 150 ₽ прибыли.</div>
-        </div>
+        <div class="help-item"><div class="help-term">CAPEX</div><div class="help-def">Стартовые разовые расходы при открытии: ремонт, мебель, первая закупка товара. Тратятся один раз.</div></div>
+        <div class="help-item"><div class="help-term">OPEX</div><div class="help-def">Ежемесячные операционные расходы: аренда, коммунальные, маркетинг. Платятся каждый месяц.</div></div>
+        <div class="help-item"><div class="help-term">Продажи в день</div><div class="help-def">Количество завершённых покупок ежедневно. Норма для небольшого магазина одежды: 5–20 в день.</div></div>
+        <div class="help-item"><div class="help-term">Средний чек</div><div class="help-def">Средняя сумма одной покупки. В российском fashion-ритейле: ₽1 500–7 000 в зависимости от сегмента.</div></div>
+        <div class="help-item"><div class="help-term">Маржа</div><div class="help-def">Доля прибыли в цене товара. Чек ₽3 000 при марже 50% = ₽1 500 прибыль, ₽1 500 себестоимость.</div></div>
+        <div class="help-item"><div class="help-term">Выручка</div><div class="help-def">Общий доход от продаж = продажи/день × рабочие дни × средний чек.</div></div>
+        <div class="help-item"><div class="help-term">Валовая прибыль</div><div class="help-def">Прибыль после вычета себестоимости товаров, но до операционных расходов = Выручка × Маржа.</div></div>
+        <div class="help-item"><div class="help-term">Чистая прибыль</div><div class="help-def">Валовая прибыль минус все OPEX. Реальные деньги, которые остаются владельцу каждый месяц.</div></div>
+        <div class="help-item"><div class="help-term">Break-even</div><div class="help-def">Точка безубыточности — месяц, когда бизнес полностью окупает стартовые вложения (CAPEX).</div></div>
+        <div class="help-item"><div class="help-term">Runway</div><div class="help-def">Сколько месяцев CAPEX покрывает убытки до выхода в плюс. Критично, если менее 3 месяцев.</div></div>
+        <div class="help-item"><div class="help-term">ROI</div><div class="help-def">Возврат инвестиций = суммарная чистая прибыль / CAPEX × 100%. ROI 150% = на ₽100 вложений ₽150 прибыли.</div></div>
+        <div class="help-item"><div class="help-term">Burn rate</div><div class="help-def">Ежемесячный убыток при отрицательной прибыли. Показывает, как быстро тратится стартовый бюджет.</div></div>
       </div>
     </div>
   </div>
@@ -57,17 +41,19 @@
     <header class="header">
       <div class="header-brand">
         <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
         </svg>
         <div>
-          <div class="brand-name">BizPlan</div>
-          <div class="brand-sub">Финансовая модель бизнеса</div>
+          <div class="brand-name">RetailPlan</div>
+          <div class="brand-sub">Финансовая модель магазина одежды</div>
         </div>
       </div>
       <div class="header-actions">
         <button class="btn btn-ghost" id="resetBtn">Сбросить</button>
         <button class="btn btn-outline" id="helpBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"/>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
             <circle cx="12" cy="17" r="0.5" fill="currentColor"/>
@@ -79,100 +65,212 @@
 
     <main class="main">
 
-      <!-- Parameters -->
-      <section class="card">
-        <h2 class="section-title">Параметры модели</h2>
-        <form id="bizForm" novalidate autocomplete="off">
-          <div class="form-grid">
-
-            <div class="field">
-              <label class="label" for="price">Цена за единицу</label>
-              <div class="input-wrap">
-                <input class="input" type="number" id="price" placeholder="1500" min="0" step="any" />
-                <span class="input-suffix">₽</span>
-              </div>
-              <span class="field-error" id="err-price"></span>
-            </div>
-
-            <div class="field">
-              <label class="label" for="sales">Продажи в месяц</label>
-              <div class="input-wrap">
-                <input class="input" type="number" id="sales" placeholder="100" min="0" step="1" />
-                <span class="input-suffix">шт.</span>
-              </div>
-              <span class="field-error" id="err-sales"></span>
-            </div>
-
-            <div class="field">
-              <label class="label" for="varCost">Перем. расходы / ед.</label>
-              <div class="input-wrap">
-                <input class="input" type="number" id="varCost" placeholder="500" min="0" step="any" />
-                <span class="input-suffix">₽</span>
-              </div>
-              <span class="field-error" id="err-varCost"></span>
-            </div>
-
-            <div class="field">
-              <label class="label" for="fixedCost">Постоянные расходы / мес.</label>
-              <div class="input-wrap">
-                <input class="input" type="number" id="fixedCost" placeholder="50000" min="0" step="any" />
-                <span class="input-suffix">₽</span>
-              </div>
-              <span class="field-error" id="err-fixedCost"></span>
-            </div>
-
-            <div class="field">
-              <label class="label" for="investment">Начальные инвестиции</label>
-              <div class="input-wrap">
-                <input class="input" type="number" id="investment" placeholder="200000" min="0" step="any" />
-                <span class="input-suffix">₽</span>
-              </div>
-              <span class="field-error" id="err-investment"></span>
-            </div>
-
-            <div class="field">
-              <label class="label" for="growth">Рост продаж / мес.</label>
-              <div class="input-wrap">
-                <input class="input" type="number" id="growth" placeholder="5" min="-100" max="1000" step="any" />
-                <span class="input-suffix">%</span>
-              </div>
-              <span class="field-error" id="err-growth"></span>
-            </div>
-
-            <div class="field">
-              <label class="label" for="period">Срок планирования</label>
-              <div class="input-wrap">
-                <input class="input" type="number" id="period" placeholder="12" min="1" max="60" step="1" />
-                <span class="input-suffix">мес.</span>
-              </div>
-              <span class="field-error" id="err-period"></span>
-            </div>
-
-          </div>
-        </form>
-      </section>
-
-      <!-- Key Metrics -->
-      <div class="metrics">
-        <div class="metric metric--blue">
-          <div class="metric-label">Общая выручка</div>
-          <div class="metric-value" id="m-revenue">—</div>
-          <div class="metric-hint">за весь период</div>
+      <!-- Scenarios -->
+      <div class="scenarios-bar">
+        <span class="scenarios-label">Сценарий:</span>
+        <div class="scenario-group">
+          <button class="scenario-btn" data-scenario="pessimistic">📉 Пессимистичный</button>
+          <button class="scenario-btn active" data-scenario="realistic">📊 Реалистичный</button>
+          <button class="scenario-btn" data-scenario="optimistic">📈 Оптимистичный</button>
         </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="metrics">
         <div class="metric metric--green">
-          <div class="metric-label">Общая прибыль</div>
+          <div class="metric-label">Чистая прибыль / мес.</div>
           <div class="metric-value" id="m-profit">—</div>
-          <div class="metric-hint">за весь период</div>
+          <div class="metric-hint" id="m-profit-hint">после всех расходов</div>
         </div>
         <div class="metric metric--purple">
           <div class="metric-label">ROI</div>
           <div class="metric-value" id="m-roi">—</div>
-          <div class="metric-hint">возврат инвестиций</div>
+          <div class="metric-hint">за период планирования</div>
         </div>
         <div class="metric metric--amber">
-          <div class="metric-label">Точка безубыточности</div>
-          <div class="metric-value" id="m-breakeven">—</div>
-          <div class="metric-hint">месяц окупаемости</div>
+          <div class="metric-label">Runway</div>
+          <div class="metric-value" id="m-runway">—</div>
+          <div class="metric-hint" id="m-runway-hint">месяцев на CAPEX</div>
+        </div>
+        <div class="metric metric--blue">
+          <div class="metric-label">Маржа (эфф.)</div>
+          <div class="metric-value" id="m-margin">—</div>
+          <div class="metric-hint">валовая прибыльность</div>
+        </div>
+      </div>
+
+      <!-- Tabs + Forms -->
+      <div class="tab-card card">
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-tab="capex">CAPEX</button>
+          <button class="tab" role="tab" data-tab="opex">OPEX</button>
+          <button class="tab" role="tab" data-tab="revenue">Доход</button>
+          <button class="tab tab-ai" role="tab" data-tab="ai">🤖 AI Анализ</button>
+        </div>
+
+        <!-- CAPEX Panel -->
+        <div class="tab-panel active" id="panel-capex" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Стартовые расходы (CAPEX)</div>
+              <div class="panel-sub">Разовые вложения при открытии магазина</div>
+            </div>
+            <div class="panel-total">
+              <span class="panel-total-label">Итого CAPEX</span>
+              <span class="panel-total-value" id="capex-total">—</span>
+            </div>
+          </div>
+          <form id="capexForm" novalidate autocomplete="off">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="renovation">Ремонт помещения</label>
+                <div class="input-wrap"><input class="input" type="number" id="renovation" placeholder="300 000" min="0" step="any"><span class="input-suffix">₽</span></div>
+                <span class="field-error" id="err-renovation"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="furniture">Мебель и витрины</label>
+                <div class="input-wrap"><input class="input" type="number" id="furniture" placeholder="150 000" min="0" step="any"><span class="input-suffix">₽</span></div>
+                <span class="field-error" id="err-furniture"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="firstStock">Первая закупка товара</label>
+                <div class="input-wrap"><input class="input" type="number" id="firstStock" placeholder="500 000" min="0" step="any"><span class="input-suffix">₽</span></div>
+                <span class="field-error" id="err-firstStock"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="transport">Транспортировка товара</label>
+                <div class="input-wrap"><input class="input" type="number" id="transport" placeholder="30 000" min="0" step="any"><span class="input-suffix">₽</span></div>
+                <span class="field-error" id="err-transport"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="otherCapex">Прочие стартовые расходы</label>
+                <div class="input-wrap"><input class="input" type="number" id="otherCapex" placeholder="50 000" min="0" step="any"><span class="input-suffix">₽</span></div>
+                <span class="field-error" id="err-otherCapex"></span>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- OPEX Panel -->
+        <div class="tab-panel" id="panel-opex" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Ежемесячные расходы (OPEX)</div>
+              <div class="panel-sub">Постоянные затраты каждый месяц</div>
+            </div>
+            <div class="panel-total">
+              <span class="panel-total-label">Итого OPEX / мес.</span>
+              <span class="panel-total-value" id="opex-total">—</span>
+            </div>
+          </div>
+          <form id="opexForm" novalidate autocomplete="off">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="rent">Аренда помещения</label>
+                <div class="input-wrap"><input class="input" type="number" id="rent" placeholder="120 000" min="0" step="any"><span class="input-suffix">₽</span></div>
+                <span class="field-error" id="err-rent"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="utilities">Коммунальные услуги</label>
+                <div class="input-wrap"><input class="input" type="number" id="utilities" placeholder="15 000" min="0" step="any"><span class="input-suffix">₽</span></div>
+                <span class="field-error" id="err-utilities"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="marketing">Маркетинг</label>
+                <div class="input-wrap"><input class="input" type="number" id="marketing" placeholder="20 000" min="0" step="any"><span class="input-suffix">₽</span></div>
+                <span class="field-error" id="err-marketing"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="otherOpex">Прочие расходы</label>
+                <div class="input-wrap"><input class="input" type="number" id="otherOpex" placeholder="25 000" min="0" step="any"><span class="input-suffix">₽</span></div>
+                <span class="field-error" id="err-otherOpex"></span>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Revenue Panel -->
+        <div class="tab-panel" id="panel-revenue" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Модель дохода</div>
+              <div class="panel-sub">Ритейл-параметры магазина</div>
+            </div>
+            <div class="panel-total">
+              <span class="panel-total-label">Выручка / мес.</span>
+              <span class="panel-total-value" id="revenue-total">—</span>
+            </div>
+          </div>
+          <form id="revenueForm" novalidate autocomplete="off">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="salesPerDay">Продажи в день</label>
+                <div class="input-wrap"><input class="input" type="number" id="salesPerDay" placeholder="10" min="0" step="1"><span class="input-suffix">шт.</span></div>
+                <span class="field-error" id="err-salesPerDay"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="avgCheck">Средний чек</label>
+                <div class="input-wrap"><input class="input" type="number" id="avgCheck" placeholder="3 000" min="0" step="any"><span class="input-suffix">₽</span></div>
+                <span class="field-error" id="err-avgCheck"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="margin">Маржа (% от цены)</label>
+                <div class="input-wrap"><input class="input" type="number" id="margin" placeholder="50" min="1" max="99" step="any"><span class="input-suffix">%</span></div>
+                <span class="field-error" id="err-margin"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="workingDays">Рабочих дней / мес.</label>
+                <div class="input-wrap"><input class="input" type="number" id="workingDays" placeholder="26" min="1" max="31" step="1"><span class="input-suffix">дн.</span></div>
+                <span class="field-error" id="err-workingDays"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="period">Срок планирования</label>
+                <div class="input-wrap"><input class="input" type="number" id="period" placeholder="12" min="1" max="60" step="1"><span class="input-suffix">мес.</span></div>
+                <span class="field-error" id="err-period"></span>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- AI Panel -->
+        <div class="tab-panel" id="panel-ai" role="tabpanel">
+          <div class="ai-intro">
+            <div>
+              <div class="ai-intro-title">🤖 AI Анализ магазина</div>
+              <div class="ai-intro-sub">Оценка реалистичности модели, рисков и рекомендации на основе отраслевых бенчмарков</div>
+            </div>
+            <button class="btn btn-primary" id="runAIBtn">Запустить анализ</button>
+          </div>
+          <div id="aiOutput"></div>
+        </div>
+
+      </div><!-- /tab-card -->
+
+      <!-- Break-even -->
+      <div class="card">
+        <h2 class="section-title">Точка безубыточности</h2>
+        <div class="breakeven-grid">
+          <div class="be-item">
+            <div class="be-label">Продаж в день</div>
+            <div class="be-value" id="be-sales">—</div>
+            <div class="be-hint">нужно для покрытия OPEX</div>
+          </div>
+          <div class="be-item">
+            <div class="be-label">Средний чек</div>
+            <div class="be-value" id="be-check">—</div>
+            <div class="be-hint">нужен при вашем трафике</div>
+          </div>
+          <div class="be-item">
+            <div class="be-label">Маржа</div>
+            <div class="be-value" id="be-margin">—</div>
+            <div class="be-hint">минимальная для выхода в ноль</div>
+          </div>
+          <div class="be-item">
+            <div class="be-label">Окупаемость CAPEX</div>
+            <div class="be-value" id="be-payback">—</div>
+            <div class="be-hint">месяц возврата инвестиций</div>
+          </div>
         </div>
       </div>
 
@@ -180,21 +278,15 @@
       <div class="charts-grid">
         <div class="card chart-card">
           <h3 class="chart-title">Выручка по месяцам</h3>
-          <div class="chart-container">
-            <canvas id="revenueChart"></canvas>
-          </div>
+          <div class="chart-container"><canvas id="revenueChart"></canvas></div>
         </div>
         <div class="card chart-card">
-          <h3 class="chart-title">Прибыль по месяцам</h3>
-          <div class="chart-container">
-            <canvas id="profitChart"></canvas>
-          </div>
+          <h3 class="chart-title">Чистая прибыль по месяцам</h3>
+          <div class="chart-container"><canvas id="profitChart"></canvas></div>
         </div>
         <div class="card chart-card chart-card--full">
-          <h3 class="chart-title">Кумулятивная прибыль <span class="chart-title-sub">— — — точка безубыточности</span></h3>
-          <div class="chart-container chart-container--tall">
-            <canvas id="cumulativeChart"></canvas>
-          </div>
+          <h3 class="chart-title">Кумулятивный cashflow <span class="chart-title-sub">— — — break-even</span></h3>
+          <div class="chart-container chart-container--tall"><canvas id="cashflowChart"></canvas></div>
         </div>
       </div>
 
@@ -206,19 +298,16 @@
             <thead>
               <tr>
                 <th>Месяц</th>
-                <th>Кол-во, шт.</th>
                 <th>Выручка</th>
-                <th>Перем. затраты</th>
-                <th>Пост. затраты</th>
-                <th>Общие затраты</th>
-                <th>Прибыль</th>
-                <th>Кум. прибыль</th>
+                <th>Себестоимость</th>
+                <th>Валовая прибыль</th>
+                <th>OPEX</th>
+                <th>Чистая прибыль</th>
+                <th>Cashflow</th>
               </tr>
             </thead>
             <tbody id="tableBody">
-              <tr>
-                <td colspan="8" class="table-empty">Введите параметры модели выше для расчёта</td>
-              </tr>
+              <tr><td colspan="7" class="table-empty">Введите параметры модели выше</td></tr>
             </tbody>
           </table>
         </div>
@@ -226,7 +315,7 @@
 
     </main>
 
-    <footer class="footer">BizPlan — Финансовая модель бизнеса</footer>
+    <footer class="footer">RetailPlan — Финансовая модель магазина одежды</footer>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
